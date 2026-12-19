@@ -1,0 +1,20 @@
+{
+  "name": "Squishys by Juh",
+  "short_name": "Squishys",
+  "description": "Jogo mobile de squishys ASMR - aperte, desbloqueie e colecione!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF5F7",
+  "theme_color": "#964261",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "images/image_1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "lang": "pt-BR"
+}

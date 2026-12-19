@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squishys by Juh ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1 class="logo">Squishys by Juh <span class="sparkle">✨</span></h1>
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-label">Nível</span>
+                    <span class="stat-value" id="levelDisplay">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">XP</span>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xpFill"></div>
+                    </div>
+                    <span class="stat-value" id="xpDisplay">0/100</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">💎</span>
+                    <span class="stat-value" id="gemsDisplay">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Squishy Play Area -->
+            <section class="play-area" id="playArea">
+                <div class="squishy-stage">
+                    <!-- Current Squishy Display -->
+                    <div class="squishy-display" id="squishyDisplay">
+                        <div class="squishy-container" id="squishyContainer">
+                            <div class="squishy-sprite" id="squishySprite">
+                                <canvas id="squishyCanvas"></canvas>
+                            </div>
+                            <div class="squeeze-particles" id="squeezeParticles"></div>
+                            <div class="crack-overlay" id="crackOverlay"></div>
+                        </div>
+                        <div class="squishy-info">
+                            <h2 class="squishy-name" id="squishyName">Manteiga</h2>
+                            <p class="squishy-type" id="squishyType">Slow Rise • Macio</p>
+                            <div class="progress-info">
+                                <span id="clickCount">0</span> / <span id="clickTarget">50</span> apertos
+                                <div class="mini-progress">
+                                    <div class="mini-fill" id="miniFill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Squeeze Counter Effect -->
+                    <div class="floating-numbers" id="floatingNumbers"></div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="btn btn-primary" id="squeezeBtn" aria-label="Apertar o squishy">
+                        <span class="btn-icon">👆</span>
+                        <span class="btn-text">APERTAR</span>
+                    </button>
+                    <div class="hint">Clique no squishy ou no botão para apertar!</div>
+                </div>
+            </section>
+
+            <!-- Collection Gallery -->
+            <section class="collection-area" id="collectionArea" style="display: none;">
+                <div class="section-header">
+                    <h2>Coleção 📖</h2>
+                    <div class="category-tabs" id="categoryTabs"></div>
+                </div>
+                <div class="collection-grid" id="collectionGrid"></div>
+            </section>
+
+            <!-- Shop Area -->
+            <section class="shop-area" id="shopArea" style="display: none;">
+                <div class="section-header">
+                    <h2>Loja 💎</h2>
+                    <p class="shop-gems-inline">Suas gemas: <span id="shopGemsInline">0</span></p>
+                </div>
+                <div class="shop-grid" id="shopGrid"></div>
+            </section>
+
+            <!-- Settings Area -->
+            <section class="settings-area" id="settingsArea" style="display: none;">
+                <div class="section-header">
+                    <h2>Configurações ⚙️</h2>
+                </div>
+                <div class="settings-list" id="settingsList"></div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-btn active" data-tab="play">
+                <span class="nav-icon">🎮</span>
+                <span class="nav-label">Jogar</span>
+            </button>
+            <button class="nav-btn" data-tab="collection">
+                <span class="nav-icon">📖</span>
+                <span class="nav-label">Coleção</span>
+            </button>
+            <button class="nav-btn" data-tab="shop">
+                <span class="nav-icon">💎</span>
+                <span class="nav-label">Loja</span>
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Config</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="levelUpModal">
+        <div class="modal level-up">
+            <div class="modal-celebration">🎉</div>
+            <h2>Subiu de Nível!</h2>
+            <p class="level-announce">Você chegou ao <strong id="newLevel">Nível 2</strong>!</p>
+            <div class="rewards" id="levelRewards"></div>
+            <button class="btn btn-primary" id="claimReward">Recompensar! 🎁</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="unlockModal">
+        <div class="modal unlock">
+            <div class="modal-celebration">✨</div>
+            <h2>Novo Squishy Desbloqueado!</h2>
+            <div class="unlocked-squishy" id="unlockedSquishy"></div>
+            <p id="unlockMessage"></p>
+            <button class="btn btn-primary" id="tryNowBtn">Experimentar Agora! 🎮</button>
+        </div>
+    </div>
+
+    <script src="squishy-data.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
