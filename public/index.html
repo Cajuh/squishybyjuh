@@ -14,18 +14,21 @@
 </head>
 <body>
   <div id="app" class="app">
-    <!-- Screen: Main Game -->
+
+    <!-- ========================================
+         TELA PRINCIPAL DO JOGO
+         ======================================== -->
     <section id="screen-game" class="screen screen--active" data-screen="game" role="main">
-      <header class="header header--game">
-        <div class="header__left">
-          <div class="avatar avatar--sm bg-primary-container">
-            <span class="material-symbols-outlined text-on-primary-container">favorite</span>
+
+      <!-- Top Bar Fixa -->
+      <header class="top-bar" role="banner">
+        <div class="top-bar__left">
+          <div class="avatar avatar--sm" aria-hidden="true">
+            <span class="material-symbols-outlined">favorite</span>
           </div>
-          <div>
-            <h1 class="text-headline-md">squishys by juh</h1>
-          </div>
+          <h1 class="top-bar__title">squishys by juh</h1>
         </div>
-        <div class="header__right">
+        <div class="top-bar__right">
           <button id="btn-sound-toggle" class="btn btn--icon" aria-label="Alternar som ASMR" type="button">
             <span id="icon-sound" class="material-symbols-outlined">volume_up</span>
           </button>
@@ -36,62 +39,90 @@
         </div>
       </header>
 
-      <main class="main main--game">
-        <!-- Phase Progress Card -->
+      <!-- Conteúdo Principal -->
+      <main class="main main--game" role="main">
+
+        <!-- Card de Progresso da Fase -->
         <article class="card card--progress" aria-label="Progresso da fase">
-          <div class="card__row card__row--between">
+          <div class="card__header">
             <div class="flex items-center gap-3 min-w-0">
               <span id="badge-phase" class="badge badge--numeric">Fase 1</span>
               <span id="text-next-unlock" class="text-body-md text-on-surface-variant truncate">Próximo: Manteiga com Cera</span>
             </div>
             <span id="badge-combo" class="badge badge--mint">Combo x1</span>
           </div>
+
           <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso para próxima fase">
             <div id="progress-fill" class="progress-bar__fill"></div>
           </div>
+
           <div class="flex items-center justify-between">
             <span id="text-tap-hint" class="text-body-md text-on-surface-variant">Toque no Queijo Fofinho para começar!</span>
             <span id="text-tap-count" class="text-mono-stat tabular-nums">0 / 10</span>
           </div>
         </article>
 
-        <!-- Squishy Stage -->
+        <!-- Palco Central do Squishy -->
         <div class="stage" aria-label="Área do squishy">
           <div id="melt-puddle" class="melt-puddle" aria-hidden="true"></div>
+
           <button id="btn-squishy" type="button" class="btn-squishy" aria-label="Apertar squishy">
             <img id="img-squishy" src="images/image_1.png" alt="Queijo Fofinho" class="squishy__img">
             <span id="squishy-name" class="squishy__name">Queijo Fofinho</span>
             <span id="squishy-sound-label" class="squishy__sound-label">Som: Queijo Macio</span>
           </button>
+
           <div id="floating-feedback" class="floating-feedback" aria-live="polite"></div>
         </div>
 
-        <!-- Bottom Navigation -->
-        <nav class="nav" role="navigation" aria-label="Navegação principal">
-          <a href="#catalog" class="nav__item nav__item--active" data-screen="catalog" role="button" tabindex="0">
-            <span class="material-symbols-outlined">view_in_ar</span>
-            <span>Catálogo</span>
-          </a>
-          <a href="#settings" class="nav__item" data-screen="settings" role="button" tabindex="0">
-            <span class="material-symbols-outlined">settings</span>
-            <span>Config</span>
-          </a>
-        </nav>
+        <!-- Card Progresso Salvo + Botão Trocar -->
+        <article class="card card--saved" aria-label="Progresso salvo">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-tertiary" aria-hidden="true">check_circle</span>
+              <div>
+                <p class="text-label-lg">Progresso salvo</p>
+                <p class="text-label-sm text-on-surface-variant">Sem login, direto no celular</p>
+              </div>
+            </div>
+            <button id="btn-go-catalog" class="btn btn--secondary" type="button">Trocar</button>
+          </div>
+        </article>
+
       </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" role="navigation" aria-label="Navegação principal">
+        <button class="nav__item nav__item--active" data-screen="game" type="button">
+          <span class="material-symbols-outlined">gamepad</span>
+          <span>Jogar</span>
+        </button>
+        <button class="nav__item" data-screen="catalog" type="button">
+          <span class="material-symbols-outlined">view_in_ar</span>
+          <span>Catálogo</span>
+        </button>
+        <button class="nav__item" data-screen="vip" type="button">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <span>VipSquishy</span>
+        </button>
+      </nav>
+
     </section>
 
-    <!-- Screen: Catalog -->
+    <!-- ========================================
+         TELA CATÁLOGO
+         ======================================== -->
     <section id="screen-catalog" class="screen" data-screen="catalog" role="main" hidden>
-      <header class="header header--catalog">
-        <div class="header__left">
-          <div class="avatar avatar--sm bg-primary-container">
-            <span class="material-symbols-outlined text-on-primary-container">favorite</span>
+
+      <!-- Top Bar -->
+      <header class="top-bar" role="banner">
+        <div class="top-bar__left">
+          <div class="avatar avatar--sm" aria-hidden="true">
+            <span class="material-symbols-outlined">favorite</span>
           </div>
-          <div>
-            <h1 class="text-headline-md">squishys by juh</h1>
-          </div>
+          <h1 class="top-bar__title">squishys by juh</h1>
         </div>
-        <div class="header__right">
+        <div class="top-bar__right">
           <button id="btn-vip-catalog" class="btn btn--vip" type="button">
             <span class="material-symbols-outlined">auto_awesome</span>
             <span>VIP R$ 16</span>
@@ -99,8 +130,9 @@
         </div>
       </header>
 
-      <main class="main main--catalog">
-        <!-- Collection Summary -->
+      <main class="main main--catalog" role="main">
+
+        <!-- Cabeçalho da Coleção -->
         <section class="collection-header" aria-label="Resumo da coleção">
           <div>
             <h2 class="text-display-lg-mobile">Catálogo Fofo</h2>
@@ -109,11 +141,11 @@
           <span id="badge-collection-count" class="badge badge--numeric">6 / 66</span>
         </section>
 
-        <!-- VIP Pix Banner -->
+        <!-- Banner VIP -->
         <article id="card-vip-banner" class="card card--vip" aria-label="Desbloquear todos os squishys">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <span class="material-symbols-outlined text-on-secondary-container text-headline-md">auto_awesome</span>
+              <span class="material-symbols-outlined text-on-secondary-container text-headline-md" aria-hidden="true">auto_awesome</span>
               <div>
                 <h3 class="text-title-md">Desbloquear Tudo + 5 Dourados</h3>
                 <p class="text-body-md text-on-secondary-container">Sem esperar fases, direto no Pix</p>
@@ -131,23 +163,23 @@
               <h3 class="text-title-md">Combo: Misto Quente</h3>
               <p id="text-combo-misto-status" class="text-body-md text-on-surface-variant">Junte Pão + Manteiga + Queijo</p>
             </div>
-            <span class="material-symbols-outlined text-primary text-headline-md shrink-0">lunch_dining</span>
+            <span class="material-symbols-outlined text-primary text-headline-md shrink-0" aria-hidden="true">lunch_dining</span>
           </div>
           <button id="btn-combine-misto" class="btn btn--primary btn--full" type="button" disabled>Combar Misto Quente</button>
         </article>
 
-        <!-- Secret Combos -->
+        <!-- Combos Secretos -->
         <section aria-label="Combos secretos" class="combos-section">
           <div class="flex items-center justify-between">
             <h3 class="text-title-md">Combos Secretos</h3>
             <span class="text-label-sm text-primary">4 receitas</span>
           </div>
           <div class="grid grid-cols-2 gap-3" id="grid-secret-combos">
-            <!-- Populated by JS -->
+            <!-- Populado por JS -->
           </div>
         </section>
 
-        <!-- Category Filter Tabs -->
+        <!-- Abas de Filtro -->
         <div class="tabs" role="tablist" aria-label="Categorias de squishys">
           <button role="tab" data-filter="all" class="tab tab--active" aria-selected="true">Todos</button>
           <button role="tab" data-filter="food" class="tab" aria-selected="false">Comidas</button>
@@ -156,88 +188,82 @@
           <button role="tab" data-filter="gold" class="tab" aria-selected="false">Dourados</button>
         </div>
 
-        <!-- Squishy Grid -->
+        <!-- Grade de 66 Squishys -->
         <section aria-label="Lista de squishys" class="squishy-grid" id="grid-squishys">
-          <!-- Populated by JS -->
+          <!-- Populado por JS -->
         </section>
+
       </main>
 
-      <nav class="nav" role="navigation" aria-label="Navegação principal">
-        <a href="#game" class="nav__item" data-screen="game" role="button" tabindex="0">
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" role="navigation" aria-label="Navegação principal">
+        <button class="nav__item" data-screen="game" type="button">
           <span class="material-symbols-outlined">gamepad</span>
           <span>Jogar</span>
-        </a>
-        <a href="#settings" class="nav__item" data-screen="settings" role="button" tabindex="0">
-          <span class="material-symbols-outlined">settings</span>
-          <span>Config</span>
-        </a>
-      </nav>
-    </section>
-
-    <!-- Screen: Settings -->
-    <section id="screen-settings" class="screen" data-screen="settings" role="main" hidden>
-      <header class="header">
-        <div class="header__left">
-          <div class="avatar avatar--sm bg-primary-container">
-            <span class="material-symbols-outlined text-on-primary-container">favorite</span>
-          </div>
-          <div>
-            <h1 class="text-headline-md">squishys by juh</h1>
-          </div>
-        </div>
-      </header>
-
-      <main class="main main--settings">
-        <section class="settings-section">
-          <h3 class="text-title-md">Som & Vibração</h3>
-          <label class="setting">
-            <span>Som ASMR</span>
-            <input type="checkbox" id="setting-sound" checked>
-            <span class="setting__slider"></span>
-          </label>
-          <label class="setting">
-            <span>Vibração tátil</span>
-            <input type="checkbox" id="setting-vibration" checked>
-            <span class="setting__slider"></span>
-          </label>
-        </section>
-
-        <section class="settings-section">
-          <h3 class="text-title-md">Progresso</h3>
-          <button id="btn-reset-progress" class="btn btn--danger btn--full" type="button">Resetar todo progresso</button>
-        </section>
-
-        <section class="settings-section">
-          <h3 class="text-title-md">Sobre</h3>
-          <p class="text-body-md text-on-surface-variant">Squishys by Juh v1.0</p>
-          <p class="text-body-md text-on-surface-variant">Feito com carinho para relaxar 🧈</p>
-        </section>
-      </main>
-
-      <nav class="nav" role="navigation" aria-label="Navegação principal">
-        <a href="#game" class="nav__item" data-screen="game" role="button" tabindex="0">
-          <span class="material-symbols-outlined">gamepad</span>
-          <span>Jogar</span>
-        </a>
-        <a href="#catalog" class="nav__item" data-screen="catalog" role="button" tabindex="0">
+        </button>
+        <button class="nav__item nav__item--active" data-screen="catalog" type="button">
           <span class="material-symbols-outlined">view_in_ar</span>
           <span>Catálogo</span>
-        </a>
+        </button>
+        <button class="nav__item" data-screen="vip" type="button">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <span>VipSquishy</span>
+        </button>
+      </nav>
+
+    </section>
+
+    <!-- ========================================
+         TELA VIP (redireciona para modal Pix)
+         ======================================== -->
+    <section id="screen-vip" class="screen" data-screen="vip" role="main" hidden>
+      <header class="top-bar" role="banner">
+        <div class="top-bar__left">
+          <div class="avatar avatar--sm" aria-hidden="true">
+            <span class="material-symbols-outlined">favorite</span>
+          </div>
+          <h1 class="top-bar__title">squishys by juh</h1>
+        </div>
+      </header>
+      <main class="main main--vip" role="main">
+        <article class="card card--vip-large">
+          <div class="vip-large__icon" aria-hidden="true">✨</div>
+          <h2 class="text-headline-md">VipSquishy</h2>
+          <p class="text-body-md text-center text-on-surface-variant">Pague <strong class="text-mono-stat">R$ 16,00</strong> via Pix e libere <strong>todos os 66 squishys + 5 dourados</strong> instantaneamente!</p>
+          <button id="btn-vip-large" class="btn btn--primary btn--full btn--large" type="button">Liberar VipSquishy</button>
+          <p class="text-label-sm text-center text-on-surface-variant mt-4">Seu progresso continua salvo no celular 📱</p>
+        </article>
+      </main>
+      <nav class="bottom-nav" role="navigation" aria-label="Navegação principal">
+        <button class="nav__item" data-screen="game" type="button">
+          <span class="material-symbols-outlined">gamepad</span>
+          <span>Jogar</span>
+        </button>
+        <button class="nav__item" data-screen="catalog" type="button">
+          <span class="material-symbols-outlined">view_in_ar</span>
+          <span>Catálogo</span>
+        </button>
+        <button class="nav__item nav__item--active" data-screen="vip" type="button">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <span>VipSquishy</span>
+        </button>
       </nav>
     </section>
 
-    <!-- Modal: VIP Pix Payment -->
+    <!-- ========================================
+         MODAL PIX PAGAMENTO
+         ======================================== -->
     <div id="modal-pix" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title" hidden>
       <div class="modal__backdrop"></div>
       <article class="modal__content">
         <header class="modal__header">
           <h2 id="modal-pix-title" class="text-headline-md">Desbloquear VipSquishy</h2>
-          <button class="modal__close" id="btn-modal-pix-close" aria-label="Fechar">
+          <button class="modal__close" id="btn-modal-pix-close" aria-label="Fechar" type="button">
             <span class="material-symbols-outlined">close</span>
           </button>
         </header>
         <div class="modal__body">
-          <div class="vip-modal__icon">
+          <div class="vip-modal__icon" aria-hidden="true">
             <span class="material-symbols-outlined">auto_awesome</span>
           </div>
           <p class="text-body-md text-center">Pague <strong class="text-mono-stat">R$ 16,00</strong> via Pix e libere <strong>todos os 66 squishys + 5 dourados</strong> instantaneamente!</p>
@@ -252,7 +278,7 @@
               <label class="text-label-sm">Código Pix Copia e Cola</label>
               <div class="pix-code-wrapper">
                 <textarea id="textarea-pix-code" class="pix-code" readonly aria-label="Código Pix Copia e Cola"></textarea>
-                <button id="btn-copy-pix" class="btn btn--secondary btn--icon" type="button" aria-label="Copiar código Pix">
+                <button id="btn-copy-pix" class="btn btn--icon" type="button" aria-label="Copiar código Pix">
                   <span class="material-symbols-outlined">content_copy</span>
                 </button>
               </div>
@@ -267,67 +293,88 @@
       </article>
     </div>
 
-    <!-- Modal: Payment Confirmed -->
+    <!-- ========================================
+         MODAL CONFIRMAÇÃO PAGAMENTO
+         ======================================== -->
     <div id="modal-confirmed" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-confirmed-title" hidden>
       <div class="modal__backdrop"></div>
-      <article class="modal__content modal__content--celebration">
-        <div class="celebration">
-          <span class="celebration__icon">🎉</span>
+      <article class="modal__content modal__content--confirmed">
+        <header class="modal__header">
+          <div class="confirmed__success" aria-hidden="true">
+            <span class="material-symbols-outlined confirmed__check">check_circle</span>
+            <span class="material-symbols-outlined confirmed__star">star</span>
+          </div>
           <h2 id="modal-confirmed-title" class="text-headline-md">Pagamento Confirmado!</h2>
-          <p class="text-body-md text-center">VipSquishy liberado com sucesso!</p>
-        </div>
-        <div class="rewards">
-          <div class="reward">
-            <span class="reward__icon">✨</span>
-            <div>
-              <p class="text-label-lg">Todos os 66 squishys</p>
-              <p class="text-label-sm text-on-surface-variant">Desbloqueados para sempre</p>
+          <p class="text-body-md text-center">VipSquishy liberado na hora</p>
+        </header>
+        <div class="modal__body">
+          <!-- Card Recompensa -->
+          <article class="reward-card">
+            <img id="reward-img" src="images/image_51.png" alt="Ursinho Dourado VIP" class="reward-card__img">
+            <div class="reward-card__info">
+              <h3 class="text-title-md">Todos + 5 Dourados</h3>
+              <p class="text-body-md text-on-surface-variant">Pix aprovado • R$ 16,00</p>
+            </div>
+          </article>
+
+          <!-- Lista Benefícios -->
+          <ul class="benefits-list" role="list">
+            <li class="benefit">
+              <span class="benefit__icon" aria-hidden="true">✨</span>
+              <div>
+                <p class="text-label-lg">Todos os squishys liberados</p>
+                <p class="text-label-sm text-on-surface-variant">Sem fases, direto na coleção</p>
+              </div>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon" aria-hidden="true">🏆</span>
+              <div>
+                <p class="text-label-lg">5 Squishys Raros Dourados</p>
+                <p class="text-label-sm text-on-surface-variant">Na sua coleção pra sempre</p>
+              </div>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon" aria-hidden="true">📱</span>
+              <div>
+                <p class="text-label-lg">Progresso salvo no celular</p>
+                <p class="text-label-sm text-on-surface-variant">Sem login, volta quando quiser</p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Código de Resgate -->
+          <div class="vip-code">
+            <label class="text-label-sm">Seu código de resgate</label>
+            <div class="vip-code__display">
+              <span id="text-vip-code" class="vip-code__text">JUH-XXXX</span>
+              <button id="btn-copy-vip" class="btn btn--icon" type="button" aria-label="Copiar código VIP">
+                <span class="material-symbols-outlined">content_copy</span>
+              </button>
             </div>
           </div>
-          <div class="reward">
-            <span class="reward__icon">🏆</span>
-            <div>
-              <p class="text-label-lg">5 Squishys Dourados</p>
-              <p class="text-label-sm text-on-surface-variant">Raros e brilhantes!</p>
-            </div>
-          </div>
-          <div class="reward">
-            <span class="reward__icon">💎</span>
-            <div>
-              <p class="text-label-lg">Status VIP</p>
-              <p class="text-label-sm text-on-surface-variant">Acesso vitalício</p>
-            </div>
-          </div>
         </div>
-        <div class="vip-code">
-          <label class="text-label-sm">Seu código de resgate VIP</label>
-          <div class="vip-code__display">
-            <span id="text-vip-code" class="vip-code__text">SQ-VIP-XXXX</span>
-            <button id="btn-copy-vip" class="btn btn--icon" type="button" aria-label="Copiar código VIP">
-              <span class="material-symbols-outlined">content_copy</span>
-            </button>
-          </div>
-          <p class="text-label-sm text-on-surface-variant">Guarde este código! Use em "Restaurar VIP" se trocar de celular.</p>
-        </div>
-        <footer class="modal__footer">
-          <button id="btn-modal-confirmed-close" class="btn btn--primary btn--full" type="button">Continuar Jogando</button>
+        <footer class="modal__footer modal__footer--confirmed">
+          <button id="btn-modal-confirmed-catalog" class="btn btn--primary btn--full" type="button">Ver Meus Squishys VIP</button>
+          <button id="btn-modal-confirmed-close" class="btn btn--ghost btn--full" type="button">Voltar para o jogo</button>
         </footer>
       </article>
     </div>
 
-    <!-- Modal: Restore VIP -->
+    <!-- ========================================
+         MODAL RESTAURAR VIP
+         ======================================== -->
     <div id="modal-restore" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-restore-title" hidden>
       <div class="modal__backdrop"></div>
       <article class="modal__content">
         <header class="modal__header">
           <h2 id="modal-restore-title" class="text-headline-md">Restaurar VIP</h2>
-          <button class="modal__close" id="btn-modal-restore-close" aria-label="Fechar">
+          <button class="modal__close" id="btn-modal-restore-close" aria-label="Fechar" type="button">
             <span class="material-symbols-outlined">close</span>
           </button>
         </header>
         <div class="modal__body">
           <p class="text-body-md text-center">Tem um código VIP? Cole aqui para restaurar seu acesso:</p>
-          <input type="text" id="input-vip-code" class="input input--center" placeholder="SQ-VIP-XXXX" maxlength="14" aria-label="Código VIP">
+          <input type="text" id="input-vip-code" class="input input--center" placeholder="JUH-XXXX" maxlength="14" aria-label="Código VIP">
           <p id="text-restore-error" class="text-label-sm text-error hidden">Código inválido ou expirado</p>
         </div>
         <footer class="modal__footer">
@@ -339,6 +386,7 @@
 
     <!-- Toast Container -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
   </div>
 
   <script src="audio.js"></script>
